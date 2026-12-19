@@ -1,0 +1,28 @@
+STAAR Question Bank & Packet Builder (Grades 3-5)
+Standalone Sharing & Hosting Instructions
+
+This app is a single self-contained HTML file (index.html) with:
+- Zero Google login required
+- Zero Claude/Anthropic dependencies
+- Zero external scripts or fonts (only clicked TEA links leave the page)
+- Works completely offline when opened directly from a computer
+
+Option 1: GitHub Pages (Permanent Free Link)
+1. Sign in to GitHub (github.com) and click the "+" icon -> "New repository".
+2. Name it e.g. staar-question-bank, choose "Public", and click "Create repository".
+3. Click "uploading an existing file", drag in index.html, and click "Commit changes".
+4. Go to Settings -> Pages.
+5. Under "Build and deployment" -> Source: choose "Deploy from a branch".
+6. Under Branch: choose "main" and "/ (root)", then click "Save".
+7. Wait 1-2 minutes and refresh. Your live link will appear at the top:
+   https://<your-username>.github.io/staar-question-bank/
+
+Option 2: Netlify Drop (Instant Free Link)
+1. Go to https://app.netlify.com/drop
+2. Drag and drop index.html (or this entire folder) onto the upload box.
+3. Copy the instant https:// link and share with teachers.
+
+Option 3: Direct File Share (Offline / Email / LMS)
+1. Attach index.html in an email, post it in Schoology/Canvas, or place it in a shared folder.
+2. Have teachers download index.html and double-click it to open in Chrome, Edge, or Safari.
+   (Note: Google Drive's built-in preview may show raw code instead of running the page—have teachers download it first.)
