@@ -32,7 +32,7 @@ What teachers should know (December 2026 update)
 - Campus scores and LOW flags show for everyone who opens the link. No code is needed.
 - The toolbar shows Grade, Subject, TEKS, Export Packet, Build 5-Q Spiral, Take as Quiz, and Search.
   Filters and the other tools are under "Filters & more tools".
-- Every TEKS flagged LOW on the campus Spiral Report has at least three practice questions (true as of Dec 20; six revising and editing TEKS had only one until then).
+- Every TEKS flagged LOW on the campus Spiral Report has at least two practice questions (true as of Dec 20; six revising and editing TEKS had only one until then).
 - Every Readiness TEKS now has practice too. Grades 3 and 4 have a second story and article, and grades 3, 4 and 5 each have an argumentative text.
 - Writing TEKS have short and extended constructed response prompts with a scoring guide under "Answer and rationale".
 - Grade 5 Reading TEKS covered by Gabriel Parshall's Grade 5 ELAR sample assessment show a box that describes his items and links to his PDFs.
