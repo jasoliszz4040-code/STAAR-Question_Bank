@@ -42,6 +42,7 @@ What teachers should know (December 2026 update)
 - Dec 20, fourth batch: 43 more math questions. Every LOW math TEKS in Grades 3 to 5 now has at least four practice questions.
 - Dec 20: Take as Quiz was rebuilt. It now uses the correct answer key for every practice question (before, it marked choice C as correct on all of them), grades multiselect and inline-choice items, shows the passage and figure, and lets students drag tiles on the eight new drag-and-drop questions (or tap a tile, then tap a blank).
 - Dec 20: 28 more Grade 5 Reading questions. Every LOW Grade 5 Reading TEKS now has six or seven practice questions, including two short constructed responses.
+- Dec 20: 48 more math questions, two for each of 24 Supporting TEKS that had none. 164 of the 277 TEKS now have practice.
 - This is a staff tool. The page asks search engines not to list it.
 - In a packet, items tagged "Teacher reference" are descriptions of released STAAR items, not questions
   students can answer on paper. "Keep only the student-ready questions" removes them in one click.
