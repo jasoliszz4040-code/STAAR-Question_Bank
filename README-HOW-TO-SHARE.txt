@@ -37,6 +37,8 @@ What teachers should know (December 2026 update)
 - Writing TEKS have short and extended constructed response prompts with a scoring guide under "Answer and rationale".
 - Grade 5 Reading TEKS covered by Gabriel Parshall's Grade 5 ELAR sample assessment show a box that describes his items and links to his PDFs.
 - Dec 20: 53 more practice questions. The five lowest TEKS in each math test and the lowest Grade 5 Science TEKS have six questions each, including multiselect and inline-choice items. Grades 3 to 5 have a poem, and Grades 4 and 5 have a play.
+- Every practice question shows "Not yet reviewed" until a specialist has checked it. Reviewed questions are listed in reviewed_ids.txt when the page is built.
+- Dec 20, second batch: 25 more reading questions, one for each LOW comprehension TEKS in Grades 3 and 4.
 - This is a staff tool. The page asks search engines not to list it.
 - In a packet, items tagged "Teacher reference" are descriptions of released STAAR items, not questions
   students can answer on paper. "Keep only the student-ready questions" removes them in one click.
