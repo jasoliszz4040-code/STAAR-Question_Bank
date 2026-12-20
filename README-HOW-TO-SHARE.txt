@@ -26,3 +26,12 @@ Option 3: Direct File Share (Offline / Email / LMS)
 1. Attach index.html in an email, post it in Schoology/Canvas, or place it in a shared folder.
 2. Have teachers download index.html and double-click it to open in Chrome, Edge, or Safari.
    (Note: Google Drive's built-in preview may show raw code instead of running the page—have teachers download it first.)
+
+
+What teachers should know (December 2026 update)
+- Campus scores and LOW flags are hidden until the campus code is typed into the yellow bar once on each device.
+  Everything else works without the code. "Hide campus scores" is under "Filters & more tools".
+- The toolbar shows Grade, Subject, TEKS, Export Packet, Build 5-Q Spiral, Take as Quiz, and Search.
+  Filters and the other tools are under "Filters & more tools".
+- In a packet, items tagged "Teacher reference" are descriptions of released STAAR items, not questions
+  students can answer on paper. "Keep only the student-ready questions" removes them in one click.
