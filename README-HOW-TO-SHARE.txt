@@ -50,6 +50,7 @@ What teachers should know (December 2026 update)
 - Dec 20: 36 more Grade 4 Reading questions, two for each of the 18 Supporting TEKS that had none. 256 of the 277 TEKS now have practice. Every Grade 3 and Grade 4 Reading TEKS has practice.
 - Dec 20: 38 more Grade 5 Reading questions, two for each of the 19 Supporting TEKS that had none. 275 of the 277 TEKS now have practice. The only two without practice are math 4.7(D) and 5.9(B), which need a drawn figure.
 - Dec 20: 35 more questions (8 math, 27 Grade 3 Reading). Every LOW TEKS in Grade 3 Math, Grade 4 Math, and Grade 3 Reading now has at least five practice questions.
+- Dec 20: 26 more Grade 4 Reading questions. Every LOW TEKS in the bank now has at least five practice questions. The bank has 847 practice questions on 275 of the 277 TEKS. All are labeled Not yet reviewed until a specialist signs off.
 - This is a staff tool. The page asks search engines not to list it.
 - In a packet, items tagged "Teacher reference" are descriptions of released STAAR items, not questions
   students can answer on paper. "Keep only the student-ready questions" removes them in one click.
