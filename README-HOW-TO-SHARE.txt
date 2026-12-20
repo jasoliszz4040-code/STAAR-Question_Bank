@@ -36,6 +36,7 @@ What teachers should know (December 2026 update)
 - Every Readiness TEKS now has practice too. Grades 3 and 4 have a second story and article, and grades 3, 4 and 5 each have an argumentative text.
 - Writing TEKS have short and extended constructed response prompts with a scoring guide under "Answer and rationale".
 - Grade 5 Reading TEKS covered by Gabriel Parshall's Grade 5 ELAR sample assessment show a box that describes his items and links to his PDFs.
+- Dec 20: 53 more practice questions. The five lowest TEKS in each math test and the lowest Grade 5 Science TEKS have six questions each, including multiselect and inline-choice items. Grades 3 to 5 have a poem, and Grades 4 and 5 have a play.
 - This is a staff tool. The page asks search engines not to list it.
 - In a packet, items tagged "Teacher reference" are descriptions of released STAAR items, not questions
   students can answer on paper. "Keep only the student-ready questions" removes them in one click.
