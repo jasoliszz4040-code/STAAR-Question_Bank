@@ -246,6 +246,17 @@ details.key[open]>summary{border-bottom:1px solid var(--line)}
 .es-links a{color:var(--royal);font-weight:700;text-decoration:none;font-size:12px;margin-right:10px}
 .es-links a:hover{text-decoration:underline}
 .modal-bg[hidden]{display:none!important}
+.pin-btn{border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink-2);display:inline-flex;align-items:center;gap:4px}
+.pin-btn.pinned{background:#fef3c7;border-color:#f59e0b;color:#92400e}
+.quiz-q{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px;background:#fff}
+.quiz-opt{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-top:6px;cursor:pointer;font-size:14px}
+.quiz-opt:hover{background:#f4f7fc}
+.quiz-opt.correct{background:#ecfdf5;border-color:#34d399;font-weight:700}
+.quiz-opt.wrong{background:#fef2f2;border-color:#f87171}
+.quiz-summary{background:#eef4ff;border:1px solid #93c5fd;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.drop-zone{border:2px dashed #93c5fd;border-radius:10px;padding:18px;text-align:center;background:#f8fafe;margin:10px 0}
+.drop-zone input[type=file]{margin-top:8px}
+.diff-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .ans-cell{font-weight:800;text-align:center;white-space:nowrap}
 .ans-hidden{color:#9aa5bd;font-weight:600}
 
@@ -340,6 +351,7 @@ details.key[open]>summary{border-bottom:1px solid var(--line)}
     <button type="button" class="fchip" data-filter="dok1" title="Estimated DOK 1: Recall &amp; Reproduction">DOK 1*</button>
     <button type="button" class="fchip" data-filter="dok2" title="Estimated DOK 2: Skills &amp; Concepts">DOK 2*</button>
     <button type="button" class="fchip" data-filter="dok3" title="Estimated DOK 3: Strategic Thinking">DOK 3*</button>
+    <button type="button" class="fchip" data-filter="pinned" title="TEKS you starred for this week">&#9733; Pinned</button>
     <span class="match-count" id="matchCount"></span>
   </div>
   <div class="tool-strip">
@@ -348,6 +360,8 @@ details.key[open]>summary{border-bottom:1px solid var(--line)}
     <button type="button" class="tbtn" id="openSpanishBtn">Spanish RLA (483)</button>
     <button type="button" class="tbtn" id="openSecondaryBtn">Grades 6–8 &amp; EOC (2,305)</button>
     <button type="button" class="tbtn" id="openScorerBtn">ECR Scorer</button>
+    <button type="button" class="tbtn" id="openImportBtn">Import Aware / All In Learning CSV</button>
+    <button type="button" class="tbtn" id="openQuizBtn">Take as Quiz</button>
     <button type="button" class="tbtn" id="openFeedbackBtn" style="margin-left:auto">Request TEKS / Feedback</button>
   </div>
 </nav>
@@ -584,6 +598,44 @@ details.key[open]>summary{border-bottom:1px solid var(--line)}
   </div>
 </div>
 
+<div class="modal-bg" id="quizModal" hidden role="dialog" aria-modal="true" aria-labelledby="qzTitle">
+  <div class="modal wide">
+    <div class="modal-h">
+      <h2 id="qzTitle">Student Practice Quiz Mode</h2>
+      <button type="button" class="modal-x" id="closeQuizBtn" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-b">
+      <div class="cr-filters">
+        <input type="text" id="qzStudentName" placeholder="Student name (optional)" style="border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13.5px">
+        <button type="button" class="btn primary" id="qzSubmitBtn">Submit &amp; Check Score</button>
+        <button type="button" class="btn" id="qzDownloadSlipBtn" hidden>Download Score Slip (.csv)</button>
+      </div>
+      <div id="qzSummary"></div>
+      <div class="cr-list" id="qzList" style="max-height:58vh"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="importModal" hidden role="dialog" aria-modal="true" aria-labelledby="impTitle">
+  <div class="modal">
+    <div class="modal-h">
+      <h2 id="impTitle">Import Eduphoria Aware / All In Learning CSV</h2>
+      <button type="button" class="modal-x" id="closeImportBtn" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-b">
+      <p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-2)">Upload a TEKS summary CSV exported from <strong>Eduphoria Aware</strong> or <strong>All In Learning</strong> (needs a TEKS column like <code>5.4(C)</code> or <code>5.4C</code> and a <code>% Correct</code> / <code>Score</code> column). Scores update immediately in your browser—nothing leaves your device.</p>
+      <div class="drop-zone">
+        <strong>Choose a CSV file from your computer</strong><br>
+        <input type="file" id="csvScoreFile" accept=".csv,text/csv">
+      </div>
+      <div id="impStatus" style="font-size:13px;color:var(--ink);margin:8px 0"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button type="button" class="btn subtle" id="resetScoresBtn">Reset to Dec 2026 baseline</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <footer class="wrap foot">
   <details>
     <summary>About this question bank &amp; data sources</summary>
@@ -624,6 +676,11 @@ details.key[open]>summary{border-bottom:1px solid var(--line)}
         <button type="button" class="btn" id="dlKeyBtn">Teacher Key (.doc)</button>
         <button type="button" class="btn" id="dlCsvBtn">CSV</button>
         <button type="button" class="btn" id="printPacketBtn">Print / PDF</button>
+        <button type="button" class="btn" id="copyShareLinkBtn">Copy Shareable Link</button>
+        <button type="button" class="btn" id="printBubbleBtn">Print Bubble Sheet</button>
+        <button type="button" class="btn" id="dlAwareKeyBtn">Aware / All In Learning Key (.csv)</button>
+        <button type="button" class="btn subtle" id="addDok12Btn">+ DOK 1–2 Warm-Up</button>
+        <button type="button" class="btn subtle" id="addDok23Btn">+ DOK 2–3 Challenge</button>
         <button type="button" class="btn subtle" id="clearPacketBtn">Clear</button>
       </div>
       <div id="packetList" class="pkt-list"></div>
@@ -753,6 +810,7 @@ function getFilteredTeks() {
     if (state.filter === 'ecr' && !(REL_BY_TK.get(t.k) || []).some(isECR)) return false;
     if (state.filter === 'dok1' && !(REL_BY_TK.get(t.k) || []).some(r => r.dok === 1) && !(PQ_BY_TK.get(t.k) || []).some(q => q.dok === 1)) return false;
     if (state.filter === 'dok2' && !(REL_BY_TK.get(t.k) || []).some(r => r.dok === 2) && !(PQ_BY_TK.get(t.k) || []).some(q => q.dok === 2)) return false;
+    if (state.filter === 'pinned' && !isPinned(t.k)) return false;
     if (state.filter === 'dok3' && !(REL_BY_TK.get(t.k) || []).some(r => r.dok === 3) && !(PQ_BY_TK.get(t.k) || []).some(q => q.dok === 3)) return false;
     if (q) {
       const hay = (t.code + ' ' + t.wording + ' ' + t.watch).toLowerCase();
@@ -1038,6 +1096,8 @@ function renderPanel() {
     <span class="pill ${stdCls}">${esc(t.type || 'Standard')}</span>
     ${lowBadge}${noDol}
     <span class="pill info">${esc(t.test)}</span>
+    <button type="button" class="pin-btn ${isPinned(t.k) ? 'pinned' : ''}" id="pinTeksBtn" title="Pin this TEKS for this week">${isPinned(t.k) ? '&#9733; Pinned' : '&#9734; Pin TEKS'}</button>
+    <button type="button" class="btn subtle" id="printOnePagerBtn" style="padding:4px 10px;font-size:12.5px">Print One-Pager</button>
   </header>
   <p class="pw">${esc(t.wording)}</p>
   ${statsHtml}${watchHtml}
@@ -1046,6 +1106,14 @@ function renderPanel() {
     <button type="button" class="tab ${state.tab === 'rel' ? 'active' : ''}" data-tab="rel">Released STAAR Items <span class="cnt">${rels.length}</span></button>
   </div>
   <div>${tabContent}</div>`;
+
+  const pinBtn = el.querySelector('#pinTeksBtn');
+  if (pinBtn) pinBtn.addEventListener('click', () => {
+    togglePin(t.k);
+    renderAll(false);
+  });
+  const opBtn = el.querySelector('#printOnePagerBtn');
+  if (opBtn) opBtn.addEventListener('click', () => printTeksOnePager(t));
 
   // Wire tabs
   el.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
@@ -1802,6 +1870,322 @@ document.getElementById('openMailBtn').addEventListener('click', () => {
   const subj = encodeURIComponent('STAAR Question Bank Request: ' + (document.getElementById('fbTeks').value || document.getElementById('fbType').value));
   const body = encodeURIComponent(buildFeedbackText());
   window.location.href = `mailto:?subject=${subj}&body=${body}`;
+});
+
+/* ===== Pin Favorite TEKS (localStorage) ===== */
+const PIN_KEY = 'staar_pinned_teks_v1';
+function loadPins() {
+  try { return new Set(JSON.parse(localStorage.getItem(PIN_KEY) || '[]')); } catch { return new Set(); }
+}
+const PINNED = loadPins();
+function isPinned(k) { return PINNED.has(k); }
+function togglePin(k) {
+  if (PINNED.has(k)) { PINNED.delete(k); toast('Removed from Pinned TEKS.'); }
+  else { PINNED.add(k); toast('Pinned for this week!'); }
+  try { localStorage.setItem(PIN_KEY, JSON.stringify([...PINNED])); } catch {}
+}
+
+/* ===== Live Campus Score Overrides (Eduphoria Aware / All In Learning CSV) ===== */
+const SCORE_OVR_KEY = 'staar_score_overrides_v1';
+const BASELINE_SCORES = new Map();
+DATA.teks.forEach(t => BASELINE_SCORES.set(t.k, { campus: t.campus, spiral: t.spiral }));
+
+function normTeks(raw) {
+  return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+function applyScoreOverrides(ovr) {
+  const byNorm = new Map();
+  DATA.teks.forEach(t => {
+    const key = t.test + '|' + normTeks(t.code);
+    byNorm.set(key, t);
+  });
+  let count = 0;
+  Object.entries(ovr || {}).forEach(([k, pct]) => {
+    const t = DATA.teks.find(x => x.k === k) || byNorm.get(k);
+    if (t && Number.isFinite(pct)) {
+      t.campus = Math.round(pct);
+      t.spiral = pct < 70;
+      count++;
+    }
+  });
+  return count;
+}
+try {
+  const savedOvr = JSON.parse(localStorage.getItem(SCORE_OVR_KEY) || 'null');
+  if (savedOvr) applyScoreOverrides(savedOvr);
+} catch {}
+
+function parseCsvRows(text) {
+  const rows = [];
+  let row = [], cur = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQ) {
+      if (ch === '"' && text[i+1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') inQ = false;
+      else cur += ch;
+    } else {
+      if (ch === '"') inQ = true;
+      else if (ch === ',') { row.push(cur.trim()); cur = ''; }
+      else if (ch === '\n' || ch === '\r') {
+        if (cur || row.length) { row.push(cur.trim()); rows.push(row); row = []; cur = ''; }
+        if (ch === '\r' && text[i+1] === '\n') i++;
+      } else cur += ch;
+    }
+  }
+  if (cur || row.length) { row.push(cur.trim()); rows.push(row); }
+  return rows;
+}
+
+document.getElementById('openImportBtn').addEventListener('click', () => {
+  document.getElementById('importModal').hidden = false;
+});
+document.getElementById('closeImportBtn').addEventListener('click', () => {
+  document.getElementById('importModal').hidden = true;
+});
+document.getElementById('importModal').addEventListener('click', e => {
+  if (e.target.id === 'importModal') e.target.hidden = true;
+});
+document.getElementById('csvScoreFile').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const rows = parseCsvRows(String(reader.result || ''));
+    if (rows.length < 2) {
+      document.getElementById('impStatus').textContent = 'Could not read rows from that CSV file.';
+      return;
+    }
+    const hdr = rows[0].map(h => h.toLowerCase());
+    const teksIdx = hdr.findIndex(h => /teks|standard|se\b|expectation/.test(h));
+    const pctIdx = hdr.findIndex(h => /%|percent|score|mastery|correct|avg|average/.test(h));
+    if (teksIdx === -1 || pctIdx === -1) {
+      document.getElementById('impStatus').textContent = 'Need both a TEKS/Standard column and a % Correct/Score column.';
+      return;
+    }
+    const currentTest = currentTestName();
+    const byCode = new Map();
+    DATA.teks.filter(t => t.test === currentTest).forEach(t => byCode.set(normTeks(t.code), t));
+    const allByCode = new Map();
+    DATA.teks.forEach(t => { if (!allByCode.has(normTeks(t.code))) allByCode.set(normTeks(t.code), t); });
+
+    const ovr = {};
+    let updated = 0;
+    for (let i = 1; i < rows.length; i++) {
+      const r = rows[i];
+      if (!r[teksIdx] || !r[pctIdx]) continue;
+      const nc = normTeks(r[teksIdx]);
+      let num = parseFloat(String(r[pctIdx]).replace(/[% ,]/g, ''));
+      if (!Number.isFinite(num)) continue;
+      if (num > 0 && num <= 1) num = num * 100;
+      const target = byCode.get(nc) || allByCode.get(nc);
+      if (target) {
+        ovr[target.k] = Math.round(num);
+        updated++;
+      }
+    }
+    if (!updated) {
+      document.getElementById('impStatus').textContent = 'No matching TEKS codes found in that file.';
+      return;
+    }
+    applyScoreOverrides(ovr);
+    try { localStorage.setItem(SCORE_OVR_KEY, JSON.stringify(ovr)); } catch {}
+    renderAll(false);
+    document.getElementById('impStatus').textContent = `Updated ${updated} TEKS scores live from ${file.name}!`;
+    toast(`Updated ${updated} TEKS scores!`);
+  };
+  reader.readAsText(file);
+});
+document.getElementById('resetScoresBtn').addEventListener('click', () => {
+  DATA.teks.forEach(t => {
+    const b = BASELINE_SCORES.get(t.k);
+    if (b) { t.campus = b.campus; t.spiral = b.spiral; }
+  });
+  try { localStorage.removeItem(SCORE_OVR_KEY); } catch {}
+  renderAll(false);
+  document.getElementById('impStatus').textContent = 'Scores reset to Dec 2026 Bonnie Brae baseline.';
+  toast('Reset to baseline scores.');
+});
+
+/* ===== Shareable Packet URL Hash ===== */
+document.getElementById('copyShareLinkBtn').addEventListener('click', () => {
+  if (!state.packet.length) return toast('Add at least one question first.');
+  try {
+    const encoded = btoa(unescape(encodeURIComponent(state.packet.join('||'))));
+    const url = location.href.split('#')[0] + '#pkt=' + encodeURIComponent(encoded);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => toast('Shareable packet link copied!')).catch(() => fallbackCopyText(url));
+    } else fallbackCopyText(url);
+  } catch {
+    toast('Packet too large for a single URL link.');
+  }
+});
+// Load packet from URL hash if shared by a coach/teacher
+(function loadHashPacket() {
+  const m = location.hash.match(/#pkt=([^&]+)/);
+  if (!m) return;
+  try {
+    const ids = decodeURIComponent(escape(atob(decodeURIComponent(m[1])))).split('||').filter(Boolean);
+    if (ids.length) {
+      state.packet = ids;
+      savePacket();
+      setTimeout(() => toast(`Loaded shared packet (${ids.length} questions)!`), 200);
+    }
+  } catch {}
+})();
+
+/* ===== Printable Bubble Sheet / Answer Document ===== */
+document.getElementById('printBubbleBtn').addEventListener('click', () => {
+  if (!state.packet.length) return toast('Add at least one question first.');
+  let rowsHtml = '';
+  state.packet.forEach((id, idx) => {
+    const n = idx + 1;
+    let isWriting = false, label = '';
+    if (PQ_BY_ID.has(id)) { const q = PQ_BY_ID.get(id); label = q.code; isWriting = /extended|short constructed/i.test(q.format); }
+    else if (REL_BY_ID.has(id)) { const r = REL_BY_ID.get(id); label = r.code; isWriting = isECR(r) || isSCR(r); }
+    else if (SPANISH_BY_ID.has(id)) { const r = SPANISH_BY_ID.get(id); label = r.code; isWriting = /constructed/i.test(r.type); }
+    if (isWriting) {
+      rowsHtml += `<div style="margin:10px 0;page-break-inside:avoid"><strong>${n}. (${esc(label)}) Written Response:</strong><div style="border:1px solid #444;height:110px;margin-top:4px;background:repeating-linear-gradient(white,white 25px,#cbd5e1 26px)"></div></div>`;
+    } else {
+      rowsHtml += `<div style="display:flex;align-items:center;gap:14px;padding:6px 0;border-bottom:1px solid #e2e8f0;page-break-inside:avoid"><strong style="width:42px">${n}.</strong><span style="width:82px;font-size:11px;color:#475569">${esc(label)}</span>` +
+        ['A','B','C','D'].map(L => `<span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:99px;border:1.5px solid #1e293b;font-weight:700;font-size:12px">${L}</span>`).join('') + `</div>`;
+    }
+  });
+  const pz = document.getElementById('printZone');
+  pz.innerHTML = `<div style="font-family:Arial,sans-serif;max-width:720px;margin:0 auto;padding:10px">
+    <h1 style="margin:0 0 6px;font-size:20px">STAAR Practice Answer Document</h1>
+    <p style="margin:0 0 14px;font-size:13px">Name: __________________________________ &nbsp;&nbsp; Date: _____________ &nbsp;&nbsp; Teacher: _________________</p>
+    ${rowsHtml}
+  </div>`;
+  window.print();
+});
+
+/* ===== Eduphoria Aware / All In Learning Answer Key CSV ===== */
+document.getElementById('dlAwareKeyBtn').addEventListener('click', () => {
+  if (!state.packet.length) return toast('Add at least one question first.');
+  const rows = [['Question #', 'TEKS', 'Correct Answer', 'Points', 'Item Type', 'Est. DOK', 'Source']];
+  state.packet.forEach((id, idx) => {
+    const n = idx + 1;
+    if (PQ_BY_ID.has(id)) {
+      const q = PQ_BY_ID.get(id);
+      const ans = (q.answer || '').trim().charAt(0).toUpperCase();
+      rows.push([n, q.code, /^[A-D]$/.test(ans) ? ans : q.answer, 1, q.format, q.dok || 2, 'Practice']);
+    } else if (REL_BY_ID.has(id)) {
+      const r = REL_BY_ID.get(id);
+      const pts = isECR(r) ? 5 : (isSCR(r) && !/\.11\(C\)/.test(r.code) ? 2 : 1);
+      rows.push([n, r.code, r.ans || '', pts, r.type, r.dok || 2, `STAAR ${r.year} #${r.item}`]);
+    } else if (SPANISH_BY_ID.has(id)) {
+      const r = SPANISH_BY_ID.get(id);
+      rows.push([n, r.code, '', /extended/i.test(r.type) ? 5 : 1, r.type, r.dok || 2, `Spanish RLA ${r.year} #${r.item}`]);
+    }
+  });
+  downloadFile(rows.map(r => r.map(csvCell).join(',')).join('\n'), 'aware-allinlearning-answer-key.csv', 'text/csv;charset=utf-8');
+  toast('Downloaded aware-allinlearning-answer-key.csv');
+});
+
+/* ===== Differentiated Quick-Pick (DOK 1-2 Warm-Up & DOK 2-3 Challenge) ===== */
+function addByDokRange(minD, maxD, label) {
+  const test = currentTestName();
+  const pool = DATA.teks.filter(t => t.test === test).sort((a, b) => (a.campus ?? 999) - (b.campus ?? 999));
+  let added = 0;
+  for (const t of pool) {
+    if (added >= 5) break;
+    const candidates = [...(PQ_BY_TK.get(t.k) || []), ...(REL_BY_TK.get(t.k) || [])]
+      .filter(x => !state.packet.includes(x.id) && (x.dok || 2) >= minD && (x.dok || 2) <= maxD);
+    if (candidates.length) { state.packet.push(candidates[0].id); added++; }
+  }
+  savePacket();
+  openPacketModal();
+  renderPanel();
+  toast(added ? `Added ${added} ${label} questions.` : `No matching ${label} items left for ${test}.`);
+}
+document.getElementById('addDok12Btn').addEventListener('click', () => addByDokRange(1, 2, 'DOK 1–2'));
+document.getElementById('addDok23Btn').addEventListener('click', () => addByDokRange(2, 3, 'DOK 2–3'));
+
+/* ===== Printable TEKS One-Pager / Anchor Sheet ===== */
+function printTeksOnePager(t) {
+  const pqs = (PQ_BY_TK.get(t.k) || []).slice(0, 2);
+  const rels = (REL_BY_TK.get(t.k) || []).slice(0, 2);
+  const pz = document.getElementById('printZone');
+  pz.innerHTML = `<div style="font-family:Arial,sans-serif;max-width:740px;margin:0 auto;padding:14px">
+    <p style="font-size:11px;font-weight:700;color:#1f4fb5;letter-spacing:.08em;text-transform:uppercase;margin:0">TEKS Reference One-Pager &middot; ${esc(t.test)}</p>
+    <h1 style="margin:4px 0 6px;font-size:26px">${esc(t.code)} <span style="font-size:14px;font-weight:600;color:#475569">(${esc(t.type)})</span></h1>
+    <p style="font-size:14px;background:#f8fafe;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px">${esc(t.wording)}</p>
+    <p style="font-size:13px"><strong>Campus Score:</strong> ${t.campus !== null ? t.campus + '%' : '—'} &nbsp;|&nbsp; <strong>North Region:</strong> ${t.north !== null ? t.north + '%' : '—'} &nbsp;|&nbsp; <strong>Status:</strong> ${t.spiral ? 'SPIRAL / LOW (<70%)' : 'On Track'}</p>
+    ${pqs.length ? `<h3 style="margin:14px 0 6px">Exemplar Practice Questions</h3>` + pqs.map((q, i) => `<div style="border:1px solid #e2e8f0;border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:13px"><strong>${i+1}. (${esc(q.format)} · Est. DOK ${q.dok || 2})</strong> ${esc(q.text)}<br><em>${esc(q.choices || '')}</em></div>`).join('') : ''}
+    ${rels.length ? `<h3 style="margin:14px 0 6px">Released STAAR Connections</h3>` + rels.map(r => `<p style="font-size:12.5px;margin:4px 0"><strong>STAAR ${esc(r.year)} #${esc(r.item)} (${esc(r.type)}):</strong> ${esc(r.asks)}</p>`).join('') : ''}
+  </div>`;
+  window.print();
+}
+
+/* ===== Student Practice Quiz Mode ===== */
+let lastQuizResults = [];
+function openQuizModal() {
+  if (!state.packet.length) return toast('Add at least one question to your packet first.');
+  const list = document.getElementById('qzList');
+  document.getElementById('qzSummary').innerHTML = '';
+  document.getElementById('qzDownloadSlipBtn').hidden = true;
+  lastQuizResults = [];
+  list.innerHTML = state.packet.map((id, idx) => {
+    const n = idx + 1;
+    if (PQ_BY_ID.has(id)) {
+      const q = PQ_BY_ID.get(id);
+      const opts = (q.choices || '').split(/\n|(?=[B-D][.)]\s)/).map(s => s.trim()).filter(Boolean);
+      const keyLetter = ((q.answer || '').match(/^[A-D]/i) || [''])[0].toUpperCase();
+      return `<div class="quiz-q" data-qid="${esc(id)}" data-key="${esc(keyLetter)}" data-code="${esc(q.code)}">
+        <div><strong>${n}. (${esc(q.code)})</strong> ${esc(q.text)}</div>
+        ${opts.length >= 2 && keyLetter ? opts.map(o => {
+          const l = (o.match(/^([A-D])/i) || ['',''])[1].toUpperCase();
+          return `<label class="quiz-opt"><input type="radio" name="qz_${n}" value="${l}"><span>${esc(o)}</span></label>`;
+        }).join('') : `<div style="margin-top:6px;font-size:12.5px;color:var(--ink-2)">Open-response item — review with teacher key.</div>`}
+      </div>`;
+    } else if (REL_BY_ID.has(id)) {
+      const r = REL_BY_ID.get(id);
+      return `<div class="quiz-q" data-qid="${esc(id)}" data-key="${esc((r.ans || '').trim().charAt(0).toUpperCase())}" data-code="${esc(r.code)}">
+        <div><strong>${n}. [STAAR ${esc(r.year)} #${esc(r.item)} · ${esc(r.code)}]</strong> ${esc(r.asks)}</div>
+        ${/^[A-D]$/i.test((r.ans || '').trim()) ? ['A','B','C','D'].map(L => `<label class="quiz-opt"><input type="radio" name="qz_${n}" value="${L}"><span>Choice ${L}</span></label>`).join('') : `<div style="margin-top:6px;font-size:12.5px;color:var(--ink-2)">Open-response / non-MC item.</div>`}
+      </div>`;
+    }
+    return '';
+  }).join('');
+  document.getElementById('quizModal').hidden = false;
+}
+document.getElementById('openQuizBtn').addEventListener('click', openQuizModal);
+document.getElementById('closeQuizBtn').addEventListener('click', () => { document.getElementById('quizModal').hidden = true; });
+document.getElementById('quizModal').addEventListener('click', e => { if (e.target.id === 'quizModal') e.target.hidden = true; });
+document.getElementById('qzSubmitBtn').addEventListener('click', () => {
+  const qs = [...document.querySelectorAll('#qzList .quiz-q')];
+  let correct = 0, gradable = 0;
+  const missed = [];
+  lastQuizResults = [];
+  qs.forEach((el, idx) => {
+    const key = el.dataset.key;
+    const code = el.dataset.code;
+    const chosenEl = el.querySelector('input[type=radio]:checked');
+    const chosen = chosenEl ? chosenEl.value : '';
+    el.querySelectorAll('.quiz-opt').forEach(lbl => {
+      lbl.classList.remove('correct', 'wrong');
+      const v = lbl.querySelector('input').value;
+      if (key && v === key) lbl.classList.add('correct');
+      else if (chosen && v === chosen && v !== key) lbl.classList.add('wrong');
+    });
+    if (/^[A-D]$/.test(key)) {
+      gradable++;
+      const ok = chosen === key;
+      if (ok) correct++; else missed.push(code);
+      lastQuizResults.push([idx + 1, code, chosen || '(blank)', key, ok ? 'Correct' : 'Missed']);
+    }
+  });
+  const pct = gradable ? Math.round((correct / gradable) * 100) : 0;
+  document.getElementById('qzSummary').innerHTML = `<div class="quiz-summary"><strong>Score: ${correct} / ${gradable} (${pct}%)</strong>${missed.length ? ` &middot; Review TEKS: <strong>${esc([...new Set(missed)].join(', '))}</strong>` : ' &middot; Great job!'}</div>`;
+  document.getElementById('qzDownloadSlipBtn').hidden = false;
+});
+document.getElementById('qzDownloadSlipBtn').addEventListener('click', () => {
+  const nm = document.getElementById('qzStudentName').value.trim() || 'Student';
+  const rows = [['Student', 'Question #', 'TEKS', 'Selected', 'Correct Answer', 'Result']];
+  lastQuizResults.forEach(r => rows.push([nm, ...r]));
+  downloadFile(rows.map(r => r.map(csvCell).join(',')).join('\n'), 'student-quiz-score-slip.csv', 'text/csv;charset=utf-8');
+  toast('Downloaded student-quiz-score-slip.csv');
 });
 
 // Init
