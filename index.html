@@ -1193,7 +1193,7 @@ function renderPanel() {
         ${filteredRels.map(r => {
           const checked = state.packet.includes(r.id);
           const links = [
-            r.testUrl ? `<a href="${esc(r.testUrl)}" target="_blank" rel="noopener">Test</a>` : '',
+            r.testUrl ? `<a href="${esc(r.testUrl)}" target="_blank" rel="noopener" title="Opens the whole released test on TEA's site in a new tab. Go to item ${esc(r.item)}.">Open test on TEA · go to item ${esc(r.item)}</a>` : '',
             r.keyUrl ? `<a href="${esc(r.keyUrl)}" target="_blank" rel="noopener">Key</a>` : '',
             r.ratUrl ? `<a href="${esc(r.ratUrl)}" target="_blank" rel="noopener">Rationales</a>` : ''
           ].filter(Boolean).join(' · ');
@@ -1525,12 +1525,12 @@ function buildPacketContent(ids, opts) {
       if (!includeKey && isWriting) html += writingLinesHtml(isECR(r) ? 8 : 4);
       if (includeLinks) {
         const lHtml = [
-          r.testUrl ? `<a href="${esc(r.testUrl)}" style="color:#1f4fb5;font-weight:bold">Official Test</a>` : '',
+          r.testUrl ? `<a href="${esc(r.testUrl)}" style="color:#1f4fb5;font-weight:bold">Official test on TEA (go to item ${esc(r.item)})</a>` : '',
           r.keyUrl ? `<a href="${esc(r.keyUrl)}" style="color:#1f4fb5;font-weight:bold">Answer Key</a>` : '',
           r.ratUrl ? `<a href="${esc(r.ratUrl)}" style="color:#1f4fb5;font-weight:bold">Rationales</a>` : ''
         ].filter(Boolean).join(' &nbsp;&middot;&nbsp; ');
         if (lHtml) html += `<p style="margin:6pt 0 0;font-size:9pt">${lHtml}</p>`;
-        if (r.testUrl) plain += `Test: ${r.testUrl}\n`;
+        if (r.testUrl) plain += `Test on TEA (go to item ${r.item}): ${r.testUrl}\n`;
       }
       html += `</td></tr></table>`;
       plain += '\n';
@@ -1816,7 +1816,7 @@ function renderCrModal() {
     const checked = state.packet.includes(r.id);
     const ptags = (r.idx && r.idx.p) ? r.idx.p.map(p => `<span class="idx-tag passage">Passage: ${esc(p.title)}${p.genre ? ' · ' + esc(p.genre) : ''}</span>`).join('') : '';
     const links = [
-      r.testUrl ? `<a href="${esc(r.testUrl)}" target="_blank" rel="noopener">Official Test</a>` : '',
+      r.testUrl ? `<a href="${esc(r.testUrl)}" target="_blank" rel="noopener" title="Opens the whole released test on TEA's site in a new tab. Go to item ${esc(r.item)}.">Open test on TEA · go to item ${esc(r.item)}</a>` : '',
       r.keyUrl ? `<a href="${esc(r.keyUrl)}" target="_blank" rel="noopener">Answer Key</a>` : '',
       r.ratUrl ? `<a href="${esc(r.ratUrl)}" target="_blank" rel="noopener">Rationales</a>` : ''
     ].filter(Boolean).join(' · ');
