@@ -33,5 +33,6 @@ What teachers should know (December 2026 update)
   Everything else works without the code. "Hide campus scores" is under "Filters & more tools".
 - The toolbar shows Grade, Subject, TEKS, Export Packet, Build 5-Q Spiral, Take as Quiz, and Search.
   Filters and the other tools are under "Filters & more tools".
+- Every TEKS flagged LOW on the campus Spiral Report now has at least two practice questions.
 - In a packet, items tagged "Teacher reference" are descriptions of released STAAR items, not questions
   students can answer on paper. "Keep only the student-ready questions" removes them in one click.
