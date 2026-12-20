@@ -314,7 +314,7 @@ details.key[open]>summary{border-bottom:1px solid var(--line)}
 <header class="wrap hero">
   <p class="eyebrow">Applied Learning Center at Bonnie Brae Elementary · Grades 3 to 5</p>
   <h1>STAAR Question Bank &amp; Packet Builder</h1>
-  <p class="lede">Select a grade, subject, and TEKS to target low-performing standards with original STAAR-aligned practice questions and previously released TEA exam items. Check the questions you want, then export your packet to Google Docs, Slides, Word, CSV, or Print.</p>
+  <p class="lede">Select a grade, subject, and TEKS to target low-performing standards with original STAAR-aligned practice questions and previously released TEA exam items. Check the questions you want, then export your packet straight to Google Docs, Google Sheets, Google Slides, or Print.</p>
   <div class="kpi-strip" id="kpiStrip"></div>
 </header>
 
@@ -668,17 +668,25 @@ details.key[open]>summary{border-bottom:1px solid var(--line)}
         <label><input type="checkbox" id="optPassages" checked> Include reading passages</label>
         <label><input type="checkbox" id="optLinks" checked> Include TEA links for released items</label>
       </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;margin-bottom:10px;padding:7px 10px;border-radius:8px;background:#eef4ff;border:1px solid #c6d8f8">
+        <strong>Google Workspace quick-open:</strong>
+        <a href="https://docs.new" target="_blank" rel="noopener" style="color:var(--royal);font-weight:700;text-decoration:none">New Google Doc (docs.new) &nearr;</a>
+        <span>&middot;</span>
+        <a href="https://sheets.new" target="_blank" rel="noopener" style="color:var(--royal);font-weight:700;text-decoration:none">New Google Sheet (sheets.new) &nearr;</a>
+        <span>&middot;</span>
+        <a href="https://slides.new" target="_blank" rel="noopener" style="color:var(--royal);font-weight:700;text-decoration:none">New Google Slides (slides.new) &nearr;</a>
+        <span style="color:var(--ink-2)">(Copy below &rarr; open &rarr; press Ctrl+V)</span>
+      </div>
       <div class="export-btns">
-        <button type="button" class="btn primary" id="copyRichBtn">Copy for Google Docs</button>
-        <button type="button" class="btn" id="copySlidesBtn">Copy Slide-Ready Cards</button>
-        <button type="button" class="btn" id="dlWordBtn">Word (.doc)</button>
-        <button type="button" class="btn" id="dlStudentBtn">Student Copy (.doc)</button>
-        <button type="button" class="btn" id="dlKeyBtn">Teacher Key (.doc)</button>
-        <button type="button" class="btn" id="dlCsvBtn">CSV</button>
-        <button type="button" class="btn" id="printPacketBtn">Print / PDF</button>
-        <button type="button" class="btn" id="copyShareLinkBtn">Copy Shareable Link</button>
+        <button type="button" class="btn primary" id="copyRichBtn">Google Docs: Full Packet</button>
+        <button type="button" class="btn" id="dlStudentBtn">Google Docs: Student Copy</button>
+        <button type="button" class="btn" id="dlKeyBtn">Google Docs: Teacher Key</button>
+        <button type="button" class="btn" id="dlCsvBtn">Google Sheets: Packet Table</button>
+        <button type="button" class="btn" id="dlAwareKeyBtn">Google Sheets: Aware / All In Learning Key</button>
+        <button type="button" class="btn" id="copySlidesBtn">Google Slides: Slide Cards</button>
+        <button type="button" class="btn" id="printPacketBtn">Print / Save PDF</button>
         <button type="button" class="btn" id="printBubbleBtn">Print Bubble Sheet</button>
-        <button type="button" class="btn" id="dlAwareKeyBtn">Aware / All In Learning Key (.csv)</button>
+        <button type="button" class="btn" id="copyShareLinkBtn">Copy Shareable Link</button>
         <button type="button" class="btn subtle" id="addDok12Btn">+ DOK 1–2 Warm-Up</button>
         <button type="button" class="btn subtle" id="addDok23Btn">+ DOK 2–3 Challenge</button>
         <button type="button" class="btn subtle" id="clearPacketBtn">Clear</button>
@@ -1441,8 +1449,12 @@ function downloadCsvPacket() {
       rows.push(['Released ' + r.year, r.test, r.code, '#' + r.item, r.type, r.dok ? 'Est. DOK ' + r.dok : '', r.asks, '', opts.includeKey ? r.ans : '', notes.join(' | '), opts.includeLinks ? r.testUrl : '']);
     }
   });
-  downloadFile(rows.map(r => r.map(csvCell).join(',')).join('\n'), 'staar-practice-packet.csv', 'text/csv;charset=utf-8');
-  toast('Downloaded staar-practice-packet.csv');
+  const tsv = rows.map(r => r.map(c => String(c ?? '').replace(/[\t\r\n]+/g, ' ')).join('\t')).join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(tsv).catch(() => {});
+  }
+  downloadFile(rows.map(r => r.map(csvCell).join(',')).join('\n'), 'staar-packet-google-sheets.csv', 'text/csv;charset=utf-8');
+  toast('Copied table for Google Sheets (paste in sheets.new) + saved CSV!');
 }
 
 /* ===== Event Listeners ===== */
@@ -1488,7 +1500,7 @@ document.getElementById('openPacketBtn').addEventListener('click', openPacketMod
 document.getElementById('closePacketBtn').addEventListener('click', () => { document.getElementById('packetModal').hidden = true; });
 document.getElementById('packetModal').addEventListener('click', e => { if (e.target.id === 'packetModal') e.target.hidden = true; });
 document.getElementById('copyRichBtn').addEventListener('click', copyRichPacket);
-document.getElementById('dlWordBtn').addEventListener('click', downloadWordPacket);
+// Word export removed in favor of Google Docs
 document.getElementById('dlCsvBtn').addEventListener('click', downloadCsvPacket);
 document.getElementById('printPacketBtn').addEventListener('click', () => {
   if (!state.packet.length) return toast('Add at least one question first.');
@@ -1670,19 +1682,31 @@ openPacketModal = function() {
 };
 
 /* ===== Split Student Copy, Teacher Key & Slide-Ready Export ===== */
+function copyRichHtmlToClipboard(html, plain, okMsg) {
+  if (navigator.clipboard && window.ClipboardItem) {
+    try {
+      const item = new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([plain], { type: 'text/plain' })
+      });
+      navigator.clipboard.write([item]).then(() => toast(okMsg)).catch(() => fallbackCopyText(plain));
+      return;
+    } catch {}
+  }
+  fallbackCopyText(plain);
+  toast(okMsg);
+}
 function downloadSplitDoc(mode) {
   if (!state.packet.length) return toast('Add at least one question first.');
   const opts = getExportOpts();
   if (mode === 'student') {
-    const { html } = buildPacketContent(state.packet, { ...opts, includeKey: false });
-    const full = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45}.pq-print{margin-bottom:18px;border-bottom:1px solid #ddd;padding-bottom:12px}</style></head><body><h1>${esc(currentTestName())} — Student Practice Packet</h1><p>Name: ___________________________ &nbsp;&nbsp; Date: ____________</p>${html}</body></html>`;
-    downloadFile(full, 'staar-student-copy.doc', 'application/msword');
-    toast('Downloaded staar-student-copy.doc');
+    const { html, plain } = buildPacketContent(state.packet, { ...opts, includeKey: false });
+    const fullHtml = `<div style="font-family:Arial,sans-serif;font-size:11pt;line-height:1.45"><h1>${esc(currentTestName())} — Student Practice Packet</h1><p>Name: ___________________________ &nbsp;&nbsp; Date: ____________</p>${html}</div>`;
+    copyRichHtmlToClipboard(fullHtml, `${currentTestName()} — Student Practice Packet\nName: _____________ Date: _______\n\n${plain}`, 'Copied Student Copy! Open docs.new and press Ctrl+V.');
   } else {
-    const { html } = buildPacketContent(state.packet, { ...opts, includeKey: true });
-    const full = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45}</style></head><body><h1>${esc(currentTestName())} — Teacher Key &amp; Rationales</h1>${html}</body></html>`;
-    downloadFile(full, 'staar-teacher-key.doc', 'application/msword');
-    toast('Downloaded staar-teacher-key.doc');
+    const { html, plain } = buildPacketContent(state.packet, { ...opts, includeKey: true });
+    const fullHtml = `<div style="font-family:Arial,sans-serif;font-size:11pt;line-height:1.45"><h1>${esc(currentTestName())} — Teacher Key &amp; Rationales</h1>${html}</div>`;
+    copyRichHtmlToClipboard(fullHtml, `${currentTestName()} — Teacher Key & Rationales\n\n${plain}`, 'Copied Teacher Key! Open docs.new and press Ctrl+V.');
   }
 }
 document.getElementById('dlStudentBtn').addEventListener('click', () => downloadSplitDoc('student'));
@@ -2079,8 +2103,12 @@ document.getElementById('dlAwareKeyBtn').addEventListener('click', () => {
       rows.push([n, r.code, '', /extended/i.test(r.type) ? 5 : 1, r.type, r.dok || 2, `Spanish RLA ${r.year} #${r.item}`]);
     }
   });
-  downloadFile(rows.map(r => r.map(csvCell).join(',')).join('\n'), 'aware-allinlearning-answer-key.csv', 'text/csv;charset=utf-8');
-  toast('Downloaded aware-allinlearning-answer-key.csv');
+  const tsv = rows.map(r => r.map(c => String(c ?? '').replace(/[\t\r\n]+/g, ' ')).join('\t')).join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(tsv).catch(() => {});
+  }
+  downloadFile(rows.map(r => r.map(csvCell).join(',')).join('\n'), 'aware-allinlearning-google-sheets-key.csv', 'text/csv;charset=utf-8');
+  toast('Copied for Google Sheets (paste in sheets.new) + saved CSV backup!');
 });
 
 /* ===== Differentiated Quick-Pick (DOK 1-2 Warm-Up & DOK 2-3 Challenge) ===== */
