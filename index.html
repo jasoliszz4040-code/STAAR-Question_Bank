@@ -246,6 +246,22 @@ details.key[open]>summary{border-bottom:1px solid var(--line)}
 .es-links a{color:var(--royal);font-weight:700;text-decoration:none;font-size:12px;margin-right:10px}
 .es-links a:hover{text-decoration:underline}
 .modal-bg[hidden]{display:none!important}
+body.warm-mode{background:#fbf5e6!important;letter-spacing:.025em;line-height:1.7}
+body.warm-mode .card,body.warm-mode .pq,body.warm-mode .cr-item,body.warm-mode .quiz-q{background:#fffdf7!important;border-color:#e5d9be!important}
+.va-box{margin-top:10px;padding:9px 12px;border-radius:9px;background:#f4f7fc;border:1px solid #c6d8f8;font-size:13px}
+.va-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.va-chip{border:1px solid #93c5fd;background:#fff;color:#1e40af;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700;cursor:pointer}
+.va-chip:hover{background:#eef4ff}
+.notes-box{margin-top:10px;padding:9px 12px;border-radius:9px;background:#fffbeb;border:1px solid #fcd34d;font-size:12.5px}
+.notes-box textarea{width:100%;min-height:54px;border:1px solid #f2d493;border-radius:6px;padding:6px 8px;font:13px/1.4 var(--body);margin-top:4px;background:#fff}
+.trend-bars{display:flex;align-items:flex-end;gap:12px;height:78px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:#f8fafc;margin-bottom:10px}
+.trend-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end}
+.trend-fill{width:100%;max-width:44px;background:#1f4fb5;border-radius:4px 4px 0 0;min-height:4px}
+.trend-lbl{font-size:11px;font-weight:700;color:var(--ink)}
+.trend-cnt{font-size:10.5px;color:var(--ink-2)}
+.br-stage{border:2px solid var(--ink);border-radius:14px;padding:24px 28px;background:#fff;min-height:240px;display:flex;flex-direction:column;justify-content:center;font-size:20px;line-height:1.5;color:#0f172a}
+.br-timer{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;color:#1f4fb5;padding:4px 12px;border-radius:8px;background:#eef4ff;border:1px solid #93c5fd}
+.br-ans{margin-top:14px;padding:10px 14px;border-radius:8px;background:#ecfdf5;border:1px solid #34d399;color:#065f46;font-size:16px;font-weight:700}
 .pin-btn{border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink-2);display:inline-flex;align-items:center;gap:4px}
 .pin-btn.pinned{background:#fef3c7;border-color:#f59e0b;color:#92400e}
 .quiz-q{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px;background:#fff}
@@ -362,6 +378,10 @@ details.key[open]>summary{border-bottom:1px solid var(--line)}
     <button type="button" class="tbtn" id="openScorerBtn">ECR Scorer</button>
     <button type="button" class="tbtn" id="openImportBtn">Import Aware / All In Learning CSV</button>
     <button type="button" class="tbtn" id="openQuizBtn">Take as Quiz</button>
+    <button type="button" class="tbtn" id="openBellBtn">Bell-Ringer Timer</button>
+    <button type="button" class="tbtn" id="warmModeBtn">Warm Reading</button>
+    <button type="button" class="tbtn" id="uiLangBtn">Español</button>
+    <button type="button" class="tbtn" id="openCampusBtn">Campus Name</button>
     <button type="button" class="tbtn" id="openFeedbackBtn" style="margin-left:auto">Request TEKS / Feedback</button>
   </div>
 </nav>
@@ -474,6 +494,7 @@ details.key[open]>summary{border-bottom:1px solid var(--line)}
     <div class="modal-b">
       <p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-2)">Every TEKS for the selected Grade &amp; Subject, color-coded by campus score. Cells flagged <strong>Gap</strong> score below 70% and have fewer than 3 original practice questions. Click any TEKS card to jump straight to its questions.</p>
       <div id="hmSummary" style="margin-bottom:10px;font-size:13px;font-weight:700;color:var(--ink)"></div>
+      <div id="hmTrend" class="trend-bars" aria-label="Released STAAR items tested by year"></div>
       <div class="hm-grid" id="hmGrid"></div>
     </div>
   </div>
@@ -608,6 +629,10 @@ details.key[open]>summary{border-bottom:1px solid var(--line)}
       <div class="cr-filters">
         <input type="text" id="qzStudentName" placeholder="Student name (optional)" style="border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13.5px">
         <button type="button" class="btn primary" id="qzSubmitBtn">Submit &amp; Check Score</button>
+        <button type="button" class="btn subtle" id="qzReadBtn">Read Aloud</button>
+        <button type="button" class="btn subtle" id="qzStopReadBtn">Stop</button>
+        <button type="button" class="btn subtle" id="qzFontDownBtn">A&minus;</button>
+        <button type="button" class="btn subtle" id="qzFontUpBtn">A+</button>
         <button type="button" class="btn" id="qzDownloadSlipBtn" hidden>Download Score Slip (.csv)</button>
       </div>
       <div id="qzSummary"></div>
@@ -631,6 +656,51 @@ details.key[open]>summary{border-bottom:1px solid var(--line)}
       <div id="impStatus" style="font-size:13px;color:var(--ink);margin:8px 0"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
         <button type="button" class="btn subtle" id="resetScoresBtn">Reset to Dec 2026 baseline</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="bellModal" hidden role="dialog" aria-modal="true" aria-labelledby="brTitle">
+  <div class="modal wide">
+    <div class="modal-h">
+      <h2 id="brTitle">Projected Bell-Ringer / Warm-Up Timer</h2>
+      <button type="button" class="modal-x" id="closeBellBtn" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-b">
+      <div class="cr-filters" style="justify-content:space-between">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <button type="button" class="btn subtle" id="brPrevBtn">&larr; Prev</button>
+          <strong id="brSlideInfo" style="padding:0 6px;font-size:13.5px">1 / 1</strong>
+          <button type="button" class="btn subtle" id="brNextBtn">Next &rarr;</button>
+          <button type="button" class="btn primary" id="brRevealBtn">Reveal Answer</button>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <span class="br-timer" id="brTimer">03:00</span>
+          <button type="button" class="btn subtle" data-brsec="120">2m</button>
+          <button type="button" class="btn subtle" data-brsec="180">3m</button>
+          <button type="button" class="btn subtle" data-brsec="300">5m</button>
+          <button type="button" class="btn" id="brStartBtn">Start</button>
+        </div>
+      </div>
+      <div class="br-stage" id="brStage"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="campusModal" hidden role="dialog" aria-modal="true" aria-labelledby="cpTitle">
+  <div class="modal">
+    <div class="modal-h">
+      <h2 id="cpTitle">Custom Campus Header &amp; Notes Backup</h2>
+      <button type="button" class="modal-x" id="closeCampusBtn" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-b">
+      <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink-2)">Customize the header printed on every Export Packet, Bubble Sheet, and TEKS One-Pager (saved only in your browser).</p>
+      <input type="text" id="campusNameInp" placeholder="e.g., Bonnie Brae Elementary — 5th Grade" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;margin-bottom:10px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn primary" id="saveCampusBtn">Save Campus Name</button>
+        <button type="button" class="btn" id="exportNotesBtn">Export Teacher Notes (.json)</button>
+        <label class="btn subtle" style="cursor:pointer">Import Notes (.json)<input type="file" id="importNotesInp" accept=".json,application/json" style="display:none"></label>
       </div>
     </div>
   </div>
@@ -678,6 +748,7 @@ details.key[open]>summary{border-bottom:1px solid var(--line)}
         <span style="color:var(--ink-2)">(Copy below &rarr; open &rarr; press Ctrl+V)</span>
       </div>
       <div class="export-btns">
+        <button type="button" class="btn" id="previewPacketBtn" style="background:#f1f5f9;color:#14284b;border:1px solid #94a3b8">&#128065; Preview Layout</button>
         <button type="button" class="btn primary" id="copyRichBtn">Google Docs: Full Packet</button>
         <button type="button" class="btn" id="dlStudentBtn">Google Docs: Student Copy</button>
         <button type="button" class="btn" id="dlKeyBtn">Google Docs: Teacher Key</button>
@@ -691,6 +762,7 @@ details.key[open]>summary{border-bottom:1px solid var(--line)}
         <button type="button" class="btn subtle" id="addDok23Btn">+ DOK 2–3 Challenge</button>
         <button type="button" class="btn subtle" id="clearPacketBtn">Clear</button>
       </div>
+      <div id="packetPreview" hidden style="border:1.5px solid #93c5fd;border-radius:10px;padding:12px;margin:10px 0;background:#fff;max-height:46vh;overflow-y:auto"></div>
       <div id="packetList" class="pkt-list"></div>
     </div>
   </div>
@@ -1109,6 +1181,8 @@ function renderPanel() {
   </header>
   <p class="pw">${esc(t.wording)}</p>
   ${statsHtml}${watchHtml}
+  <div id="vaSlot"></div>
+  <div id="notesSlot"></div>
   <div class="tabs" role="tablist">
     <button type="button" class="tab ${state.tab === 'pq' ? 'active' : ''}" data-tab="pq">Practice Questions <span class="cnt">${pqs.length}</span></button>
     <button type="button" class="tab ${state.tab === 'rel' ? 'active' : ''}" data-tab="rel">Released STAAR Items <span class="cnt">${rels.length}</span></button>
@@ -1122,6 +1196,36 @@ function renderPanel() {
   });
   const opBtn = el.querySelector('#printOnePagerBtn');
   if (opBtn) opBtn.addEventListener('click', () => printTeksOnePager(t));
+
+  // Render Cross-Grade Vertical Alignment
+  const vaSlot = el.querySelector('#vaSlot');
+  if (vaSlot) {
+    const numMatch = t.code.match(/^\d+\.(.+)$/);
+    if (numMatch) {
+      const suffix = numMatch[1].toUpperCase();
+      const matches = DATA.teks.filter(x => x.k !== t.k && x.subject === t.subject && x.code.toUpperCase().endsWith('.' + suffix));
+      if (matches.length) {
+        vaSlot.innerHTML = `<div class="va-box"><strong>Vertical Alignment (${esc(t.subject)}):</strong> Related standards across grades:<div class="va-chips">${matches.map(m => `<button type="button" class="va-chip" data-va-key="${esc(m.k)}">${esc(m.test)} ${esc(m.code)}${m.campus !== null ? ' (' + m.campus + '%)' : ''}</button>`).join('')}</div></div>`;
+        vaSlot.querySelectorAll('[data-va-key]').forEach(b => b.addEventListener('click', () => {
+          const mt = BY_TK.get(b.dataset.vaKey);
+          if (!mt) return;
+          state.grade = mt.grade;
+          state.subject = mt.subject;
+          fillSubjects();
+          state.teksKey = mt.k;
+          renderAll(false);
+        }));
+      }
+    }
+  }
+  // Render Teacher Notes (localStorage)
+  const nSlot = el.querySelector('#notesSlot');
+  if (nSlot) {
+    const existingNote = getTeacherNote(t.k);
+    nSlot.innerHTML = `<div class="notes-box"><strong>Teacher / PLC Note for ${esc(t.code)}</strong> (saved locally in your browser):<textarea id="teksNoteTa" placeholder="e.g., Use anchor chart before #2; common trap: remainder">${esc(existingNote)}</textarea></div>`;
+    const ta = nSlot.querySelector('#teksNoteTa');
+    ta.addEventListener('change', () => { saveTeacherNote(t.k, ta.value); toast('Note saved!'); });
+  }
 
   // Wire tabs
   el.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
@@ -1214,10 +1318,53 @@ function renderAll(scrollToPanel = false) {
 }
 
 /* ===== Export Engine ===== */
+function formatChoicesTable(choicesRaw) {
+  const lines = String(choicesRaw || '').split(/\n|(?=[A-D][.)]\s)/).map(x => x.trim()).filter(Boolean);
+  if (lines.length < 2) return choicesRaw ? `<p style="margin:6pt 0 0 12pt;white-space:pre-line">${esc(choicesRaw)}</p>` : '';
+  let out = `<table style="width:100%;border-collapse:collapse;margin-top:8pt">`;
+  lines.forEach(line => {
+    const m = line.match(/^([A-H])[.)]\s*(.*)$/i);
+    if (m) {
+      out += `<tr><td style="width:26pt;vertical-align:top;padding:3pt 0"><div style="width:18pt;height:18pt;line-height:18pt;text-align:center;border:1.25pt solid #14284b;border-radius:99pt;font-size:9pt;font-weight:bold;color:#14284b">${esc(m[1].toUpperCase())}</div></td><td style="vertical-align:top;padding:3pt 0 5pt 4pt;font-size:10.5pt;color:#1e293b">${esc(m[2])}</td></tr>`;
+    } else {
+      out += `<tr><td colspan="2" style="padding:3pt 0;font-size:10.5pt;color:#1e293b">${esc(line)}</td></tr>`;
+    }
+  });
+  return out + `</table>`;
+}
+
+function writingLinesHtml(lineCount) {
+  let rows = '';
+  for (let i = 0; i < lineCount; i++) {
+    rows += `<tr><td style="height:19pt;border-bottom:0.75pt solid #94a3b8">&nbsp;</td></tr>`;
+  }
+  return `<table style="width:100%;border-collapse:collapse;margin-top:8pt;border:1pt solid #cbd5e1;background:#fafcff">${rows}</table>`;
+}
+
 function buildPacketContent(ids, opts) {
   const { includeKey, includePassages, includeLinks, title } = opts;
-  let plain = `${title}\n${'='.repeat(title.length)}\n\n`;
-  let html = `<h1>${esc(title)}</h1>`;
+  const docTitle = title || 'STAAR Practice Packet';
+  let plain = `${docTitle}\n${'='.repeat(docTitle.length)}\nName: ________________________  Date: ____________  Score: _____ / ${ids.length}\n\n`;
+
+  // Branded, Google-Docs-safe cover header banner
+  let html = `<div style="font-family:Arial,Helvetica,sans-serif;color:#14284b">`;
+  html += `<table style="width:100%;border-collapse:collapse;margin-bottom:14pt;border:1pt solid #14284b">
+    <tr>
+      <td style="background:#14284b;color:#ffffff;padding:10pt 14pt">
+        <div style="font-size:8.5pt;letter-spacing:1pt;text-transform:uppercase;color:#fcd34d;font-weight:bold">${esc(getCampusName() || "STAAR Targeted Practice Packet")} &middot; ${ids.length} Question${ids.length === 1 ? '' : 's'}</div>
+        <div style="font-size:16pt;font-weight:bold;margin-top:2pt">${esc(docTitle)}</div>
+      </td>
+    </tr>
+    <tr>
+      <td style="background:#f8fafc;padding:8pt 14pt;border-top:2pt solid #e0a100;font-size:10pt;color:#334155">
+        <strong>Name:</strong> ____________________________ &nbsp;&nbsp;&nbsp;
+        <strong>Date:</strong> ______________ &nbsp;&nbsp;&nbsp;
+        <strong>Teacher:</strong> __________________ &nbsp;&nbsp;&nbsp;
+        <strong>Score:</strong> _____ / ${ids.length}
+      </td>
+    </tr>
+  </table>`;
+
   const usedPassages = new Set();
   const keyRows = [];
 
@@ -1225,112 +1372,165 @@ function buildPacketContent(ids, opts) {
     const n = i + 1;
     if (PQ_BY_ID.has(id)) {
       const q = PQ_BY_ID.get(id);
-      const t = BY_TK.get(q.tk);
       if (includePassages) {
         [q.sel1, q.sel2].filter(Boolean).forEach(skey => {
           if (!usedPassages.has(skey) && DATA.selections[skey]) {
             usedPassages.add(skey);
             const s = DATA.selections[skey];
-            html += `<h2>${esc(s.kind)}: ${esc(s.title)}</h2>`;
+            html += `<table style="width:100%;border-collapse:collapse;margin:10pt 0 12pt;border:1pt solid #cbd5e1;border-left:4pt solid #1f4fb5;background:#f8fafc;page-break-inside:avoid">
+              <tr><td style="padding:10pt 14pt">
+                <div style="font-size:8.5pt;font-weight:bold;letter-spacing:0.8pt;text-transform:uppercase;color:#1f4fb5">${esc(s.kind || 'Reading Selection')}</div>
+                <div style="font-size:13pt;font-weight:bold;color:#14284b;margin:2pt 0 8pt">${esc(s.title)}</div>`;
             plain += `--- ${s.kind}: ${s.title} ---\n`;
             s.paragraphs.forEach(p => {
-              html += `<p><strong>${esc(p.n)}.</strong> ${esc(p.t.replace(new RegExp('^' + p.n + '\\s+'), ''))}</p>`;
-              plain += `${p.n}. ${p.t.replace(new RegExp('^' + p.n + '\\s+'), '')}\n`;
+              const ptxt = p.t.replace(new RegExp('^' + p.n + '\\s+'), '');
+              html += `<p style="margin:0 0 6pt;font-size:10pt;line-height:1.45;color:#1e293b"><strong>${esc(p.n)}.</strong> ${esc(ptxt)}</p>`;
+              plain += `${p.n}. ${ptxt}\n`;
             });
+            html += `</td></tr></table>`;
             plain += '\n';
           }
         });
       }
-      html += `<div class="pq-print"><p><strong>${n}. [${esc(q.test)} · ${esc(q.code)} · ${esc(q.format)}${q.dok ? ' · Est. DOK ' + q.dok : ''}]</strong></p>`;
+      const dokTag = q.dok ? ` &nbsp;|&nbsp; <span style="background:#ecfeff;color:#155e75;padding:1pt 6pt;border-radius:99pt;font-size:8.5pt;font-weight:bold">Est. DOK ${q.dok}</span>` : '';
+      html += `<table class="pq-print" style="width:100%;border-collapse:collapse;margin:0 0 12pt;border:1pt solid #cbd5e1;page-break-inside:avoid">
+        <tr><td style="background:#eef3fb;padding:6pt 12pt;border-bottom:1pt solid #cbd5e1;font-size:9.5pt;color:#14284b">
+          <span style="display:inline-block;background:#14284b;color:#ffffff;font-weight:bold;padding:1pt 7pt;border-radius:4pt;margin-right:6pt">#${n}</span>
+          <strong>${esc(q.code)}</strong> &nbsp;|&nbsp; ${esc(q.test)} &nbsp;|&nbsp; ${esc(q.format)}${dokTag}
+        </td></tr>
+        <tr><td style="padding:10pt 12pt;font-size:10.5pt;line-height:1.45;color:#1e293b">`;
       plain += `${n}. [${q.test} · ${q.code} · ${q.format}${q.dok ? ' · Est. DOK ' + q.dok : ''}]\n`;
-      if (q.readFirst) { html += `<p><em>${esc(q.readFirst)}</em></p>`; plain += `${q.readFirst}\n`; }
-      if (q.figure) { html += `<pre>${esc(q.figure)}</pre>`; plain += `${q.figure}\n`; }
-      html += `<p>${esc(q.text)}</p>`;
+      if (q.readFirst) { html += `<p style="margin:0 0 5pt;font-size:9.5pt;color:#475569"><em>${esc(q.readFirst)}</em></p>`; plain += `${q.readFirst}\n`; }
+      if (q.figure) { html += `<pre style="background:#f1f5f9;border:1pt solid #cbd5e1;padding:6pt 8pt;font-size:9pt;margin:0 0 6pt">${esc(q.figure)}</pre>`; plain += `${q.figure}\n`; }
+      html += `<p style="margin:0 0 4pt;font-weight:bold;color:#0f172a">${esc(q.text)}</p>`;
       plain += `${q.text}\n`;
-      if (q.dir) { html += `<p><em>${esc(q.dir)}</em></p>`; plain += `${q.dir}\n`; }
-      if (q.choices) { html += `<p style="white-space:pre-line;margin-left:16px">${esc(q.choices)}</p>`; plain += `${q.choices}\n`; }
-      html += `</div>`;
+      if (q.dir) { html += `<p style="margin:2pt 0 4pt;font-size:9.5pt;color:#475569"><em>${esc(q.dir)}</em></p>`; plain += `${q.dir}\n`; }
+      if (q.choices) { html += formatChoicesTable(q.choices); plain += `${q.choices}\n`; }
+      else if (!includeKey && /constructed/i.test(q.format)) { html += writingLinesHtml(/extended/i.test(q.format) ? 8 : 4); }
+      html += `</td></tr></table>`;
       plain += '\n';
-      keyRows.push({
-        n, label: `${q.test} ${q.code} (Practice #${q.num})`,
-        ans: q.answer, detail: [q.shows, q.why].filter(Boolean).join('\n')
-      });
+      keyRows.push({ n, code: q.code, source: `${q.test} Practice #${q.num}`, ans: q.answer, dok: q.dok ? 'DOK ' + q.dok : '', detail: [q.shows, q.why].filter(Boolean).join(' — ') });
     } else if (SPANISH_BY_ID.has(id)) {
       const r = SPANISH_BY_ID.get(id);
-      html += `<div class="pq-print"><p><strong>${n}. [Spanish RLA ${esc(r.year)} #${esc(r.item)} · ${esc(r.test)} · ${esc(r.code)} · ${esc(r.type)} · Est. DOK ${r.dok}]</strong></p><p>${esc(r.asks)}</p>`;
-      if (r.p && r.p.length) html += `<p style="font-size:10pt;color:#4a5568"><em>Passage: ${esc(r.p.join('; '))}</em></p>`;
-      if (includeLinks && r.keyUrl) html += `<p style="font-size:10pt"><a href="${esc(r.keyUrl)}">Answer Key</a>${r.ratUrl ? ` | <a href="${esc(r.ratUrl)}">Rationales</a>` : ''}</p>`;
-      html += `</div>`;
+      html += `<table class="pq-print" style="width:100%;border-collapse:collapse;margin:0 0 12pt;border:1pt solid #cbd5e1;page-break-inside:avoid">
+        <tr><td style="background:#fef7e6;padding:6pt 12pt;border-bottom:1pt solid #f2d493;font-size:9.5pt;color:#78350f">
+          <span style="display:inline-block;background:#92400e;color:#ffffff;font-weight:bold;padding:1pt 7pt;border-radius:4pt;margin-right:6pt">#${n}</span>
+          <strong>${esc(r.code)}</strong> &nbsp;|&nbsp; ${esc(r.test)} &nbsp;|&nbsp; STAAR ${esc(r.year)} #${esc(r.item)} &nbsp;|&nbsp; ${esc(r.type)} &nbsp;|&nbsp; <strong>Est. DOK ${r.dok}</strong>
+        </td></tr>
+        <tr><td style="padding:10pt 12pt;font-size:10.5pt;line-height:1.45;color:#1e293b">
+          <p style="margin:0 0 4pt">${esc(r.asks)}</p>`;
+      if (r.p && r.p.length) html += `<p style="margin:4pt 0 0;font-size:9pt;color:#1f4fb5"><strong>Passage:</strong> ${esc(r.p.join('; '))}</p>`;
+      if (includeLinks && r.keyUrl) html += `<p style="margin:5pt 0 0;font-size:9pt"><a href="${esc(r.keyUrl)}" style="color:#1f4fb5;font-weight:bold">TEA Answer Key</a>${r.ratUrl ? ` &nbsp;&middot;&nbsp; <a href="${esc(r.ratUrl)}" style="color:#1f4fb5;font-weight:bold">Rationales</a>` : ''}</p>`;
+      html += `</td></tr></table>`;
       plain += `${n}. [Spanish RLA ${r.year} #${r.item} · ${r.test} · ${r.code} · Est. DOK ${r.dok}]\n${r.asks}\n\n`;
-      keyRows.push({ n, label: `Spanish RLA ${r.year} #${r.item} (${r.code})`, ans: 'See TEA Spanish Answer Key', detail: r.keyUrl && includeLinks ? r.keyUrl : '' });
-    } else if (SPANISH_BY_ID.has(id)) {
-      const r = SPANISH_BY_ID.get(id);
-      rows.push(['Spanish RLA ' + r.year, r.test, r.code, '#' + r.item, r.type, 'Est. DOK ' + r.dok, r.asks, '', r.p ? 'Passage: ' + r.p.join('; ') : '', opts.includeLinks ? r.keyUrl : '']);
+      keyRows.push({ n, code: r.code, source: `Spanish RLA ${r.year} #${r.item}`, ans: 'See TEA Key', dok: 'DOK ' + r.dok, detail: includeLinks && r.keyUrl ? r.keyUrl : '' });
     } else if (REL_BY_ID.has(id)) {
       const r = REL_BY_ID.get(id);
-      html += `<div class="pq-print"><p><strong>${n}. [Released STAAR ${esc(r.year)} #${esc(r.item)} · ${esc(r.test)} · ${esc(r.code)} · ${esc(r.type)}${r.dok ? ' · Est. DOK ' + r.dok : ''}]</strong></p>`;
-      html += `<p>${esc(r.asks)}${r.testedAs ? ` (tested as ${esc(r.testedAs)})` : ''}</p>`;
+      const isWriting = isECR(r) || isSCR(r);
+      const headBg = isECR(r) ? '#f3e8ff' : isSCR(r) ? '#dbeafe' : '#eef3fb';
+      const headBd = isECR(r) ? '#c4b5fd' : isSCR(r) ? '#93c5fd' : '#cbd5e1';
+      const numBg = isECR(r) ? '#5b21b6' : isSCR(r) ? '#1e40af' : '#14284b';
+      const dokTag = r.dok ? ` &nbsp;|&nbsp; <span style="background:#ffffff;color:#475569;padding:1pt 6pt;border-radius:99pt;font-size:8.5pt;font-weight:bold;border:0.75pt solid #cbd5e1">Est. DOK ${r.dok}</span>` : '';
+      html += `<table class="pq-print" style="width:100%;border-collapse:collapse;margin:0 0 12pt;border:1pt solid ${headBd};page-break-inside:avoid">
+        <tr><td style="background:${headBg};padding:6pt 12pt;border-bottom:1pt solid ${headBd};font-size:9.5pt;color:#14284b">
+          <span style="display:inline-block;background:${numBg};color:#ffffff;font-weight:bold;padding:1pt 7pt;border-radius:4pt;margin-right:6pt">#${n}</span>
+          <strong>${esc(r.code)}</strong> &nbsp;|&nbsp; STAAR ${esc(r.year)} #${esc(r.item)} &nbsp;|&nbsp; ${esc(r.type)}${dokTag}
+        </td></tr>
+        <tr><td style="padding:10pt 12pt;font-size:10.5pt;line-height:1.45;color:#1e293b">
+          <p style="margin:0 0 4pt">${esc(r.asks)}${r.testedAs ? ` <span style="color:#64748b;font-size:9pt">(tested as ${esc(r.testedAs)})</span>` : ''}</p>`;
       plain += `${n}. [Released STAAR ${r.year} #${r.item} · ${r.test} · ${r.code} · ${r.type}${r.dok ? ' · Est. DOK ' + r.dok : ''}]\n${r.asks}\n`;
       if (r.idx) {
         const metaParts = [];
         if (r.idx.p && r.idx.p.length) metaParts.push('Passage: ' + r.idx.p.map(p => p.title + (p.genre ? ' (' + p.genre + ')' : '')).join('; '));
-        if (r.idx.s && r.idx.s.length) metaParts.push('Visual/Stimulus: ' + r.idx.s.map(s => (s.type || s.family) + (s.labels && s.labels.length ? ' [' + s.labels.join(', ') + ']' : '')).join('; '));
-        if (r.idx.altStds && r.idx.altStds.length) metaParts.push('Current TEKS crosswalk: ' + r.idx.altStds.join(', '));
+        if (r.idx.s && r.idx.s.length) metaParts.push('Visual: ' + r.idx.s.map(s => (s.type || s.family)).join('; '));
+        if (r.idx.altStds && r.idx.altStds.length) metaParts.push('Crosswalk: ' + r.idx.altStds.join(', '));
         if (metaParts.length) {
-          html += `<p style="font-size:10pt;color:#4a5568"><em>${esc(metaParts.join(' | '))}</em></p>`;
+          html += `<p style="margin:4pt 0 0;font-size:9pt;color:#475569"><em>${esc(metaParts.join('  |  '))}</em></p>`;
           plain += metaParts.join(' | ') + '\n';
         }
-        if (r.idx.ev) {
-          html += `<p style="font-size:9.5pt;color:#4a5568">Evidence note: ${esc(r.idx.ev)}</p>`;
+        if (includeKey && r.idx.ev) {
+          html += `<p style="margin:3pt 0 0;font-size:9pt;color:#64748b"><strong>Evidence note:</strong> ${esc(r.idx.ev)}</p>`;
           plain += 'Evidence note: ' + r.idx.ev + '\n';
         }
       }
+      if (!includeKey && isWriting) html += writingLinesHtml(isECR(r) ? 8 : 4);
       if (includeLinks) {
         const lHtml = [
-          r.testUrl ? `<a href="${esc(r.testUrl)}">Test</a>` : '',
-          r.keyUrl ? `<a href="${esc(r.keyUrl)}">Answer Key</a>` : '',
-          r.ratUrl ? `<a href="${esc(r.ratUrl)}">Rationales</a>` : ''
-        ].filter(Boolean).join(' | ');
-        if (lHtml) html += `<p style="font-size:10pt">${lHtml}</p>`;
+          r.testUrl ? `<a href="${esc(r.testUrl)}" style="color:#1f4fb5;font-weight:bold">Official Test</a>` : '',
+          r.keyUrl ? `<a href="${esc(r.keyUrl)}" style="color:#1f4fb5;font-weight:bold">Answer Key</a>` : '',
+          r.ratUrl ? `<a href="${esc(r.ratUrl)}" style="color:#1f4fb5;font-weight:bold">Rationales</a>` : ''
+        ].filter(Boolean).join(' &nbsp;&middot;&nbsp; ');
+        if (lHtml) html += `<p style="margin:6pt 0 0;font-size:9pt">${lHtml}</p>`;
         if (r.testUrl) plain += `Test: ${r.testUrl}\n`;
       }
-      html += `</div>`;
+      html += `</td></tr></table>`;
       plain += '\n';
       keyRows.push({
-        n, label: `Released STAAR ${r.year} #${r.item} (${r.code})`,
-        ans: r.ans ? `Correct response: ${r.ans}` : 'See TEA Answer Key',
-        detail: r.ratUrl && includeLinks ? `Rationales: ${r.ratUrl}` : ''
+        n, code: r.code, source: `STAAR ${r.year} #${r.item}`,
+        ans: r.ans ? r.ans : 'See TEA Key', dok: r.dok ? 'DOK ' + r.dok : '',
+        detail: r.ratUrl && includeLinks ? r.ratUrl : ''
       });
     }
   });
 
+  if (includeKey && keyRows.length) {
+    html += `<div class="pb" style="page-break-before:always;margin-top:18pt">
+      <table style="width:100%;border-collapse:collapse;margin-bottom:10pt">
+        <tr><td style="background:#14284b;color:#ffffff;padding:8pt 12pt;font-size:12pt;font-weight:bold">Teacher Answer Key &amp; Rationales</td></tr>
+      </table>
+      <table style="width:100%;border-collapse:collapse;font-size:9.5pt;border:1pt solid #cbd5e1">
+        <thead>
+          <tr style="background:#eef3fb;color:#14284b">
+            <th style="border:1pt solid #cbd5e1;padding:5pt 7pt;text-align:center;width:30pt">#</th>
+            <th style="border:1pt solid #cbd5e1;padding:5pt 7pt;text-align:left;width:130pt">TEKS &amp; Source</th>
+            <th style="border:1pt solid #cbd5e1;padding:5pt 7pt;text-align:center;width:70pt">Answer</th>
+            <th style="border:1pt solid #cbd5e1;padding:5pt 7pt;text-align:left">Rationale / Notes</th>
+          </tr>
+        </thead><tbody>`;
+    plain += `\n=== TEACHER ANSWER KEY & RATIONALES ===\n`;
+    keyRows.forEach((k, idx) => {
+      const bg = idx % 2 === 1 ? '#f8fafc' : '#ffffff';
+      html += `<tr style="background:${bg}">
+        <td style="border:1pt solid #cbd5e1;padding:5pt 7pt;text-align:center;font-weight:bold">${k.n}</td>
+        <td style="border:1pt solid #cbd5e1;padding:5pt 7pt"><strong>${esc(k.code)}</strong><br><span style="font-size:8.5pt;color:#64748b">${esc(k.source)}${k.dok ? ' · ' + esc(k.dok) : ''}</span></td>
+        <td style="border:1pt solid #cbd5e1;padding:5pt 7pt;text-align:center;font-weight:bold;color:#14284b">${esc(k.ans)}</td>
+        <td style="border:1pt solid #cbd5e1;padding:5pt 7pt;font-size:9pt;color:#334155">${esc(k.detail || '')}</td>
+      </tr>`;
+      plain += `${k.n}. ${k.code} (${k.source}) — ${k.ans}${k.detail ? ' | ' + k.detail : ''}\n`;
+    });
+    html += `</tbody></table>`;
+  }
+
   const hasECR = ids.some(id => REL_BY_ID.has(id) && isECR(REL_BY_ID.get(id)));
   const hasSCR = ids.some(id => REL_BY_ID.has(id) && isSCR(REL_BY_ID.get(id)));
   if (includeKey && (hasECR || hasSCR)) {
-    html += `<div style="margin-top:18px;padding:10px 14px;border:1px solid #93c5fd;background:#f8fafe;page-break-inside:avoid"><h3 style="margin:0 0 6px">Constructed Response Scoring Rubric</h3>`;
-    plain += `\n--- CONSTRUCTED RESPONSE SCORING RUBRIC ---\n`;
+    html += `<table style="width:100%;border-collapse:collapse;margin-top:12pt;font-size:9pt;border:1pt solid #93c5fd;page-break-inside:avoid">
+      <tr><td colspan="4" style="background:#1e40af;color:#ffffff;padding:6pt 10pt;font-weight:bold;font-size:10pt">Constructed Response Scoring Rubric (TEA-Aligned)</td></tr>`;
     if (hasECR) {
-      html += `<p style="font-size:10pt;margin:4px 0"><strong>ECR (0–5 pts total):</strong> <em>Ideas &amp; Development (0–3):</em> 3 = accurate, well-developed essay with intro, conclusion, and explained text evidence (both texts if paired); 2 = generally accurate with partial development/evidence; 1 = limited development/minimal evidence; 0 = incorrect, off-task, summary-only, or too brief. <em>Conventions (0–2):</em> 2 = grade-level command (minor errors OK); 1 = inconsistent command, still readable; 0 = poor command affecting clarity.</p>`;
-      plain += `ECR (0–5 pts): Ideas & Development (0–3) + Conventions (0–2). Ideas 3=well-developed essay w/ explained text evidence; 2=generally accurate/partial; 1=limited; 0=incorrect/off-task/brief. Conventions 2=grade-level command; 1=inconsistent; 0=impacts clarity.\n`;
+      html += `<tr style="background:#f3e8ff;font-weight:bold;color:#4c1d95">
+        <td style="border:1pt solid #cbd5e1;padding:4pt 7pt;width:25%">ECR Ideas: Score 3</td>
+        <td style="border:1pt solid #cbd5e1;padding:4pt 7pt;width:25%">ECR Ideas: Score 2</td>
+        <td style="border:1pt solid #cbd5e1;padding:4pt 7pt;width:25%">ECR Ideas: Score 1</td>
+        <td style="border:1pt solid #cbd5e1;padding:4pt 7pt;width:25%">ECR Ideas: Score 0</td>
+      </tr>
+      <tr style="background:#ffffff">
+        <td style="border:1pt solid #cbd5e1;padding:5pt 7pt">Clear essay, accurate thesis, intro/conclusion, explained text evidence (both texts if paired).</td>
+        <td style="border:1pt solid #cbd5e1;padding:5pt 7pt">Generally answers prompt; structure inconsistent; partial text evidence.</td>
+        <td style="border:1pt solid #cbd5e1;padding:5pt 7pt">Limited development; weak organization; little or vague evidence.</td>
+        <td style="border:1pt solid #cbd5e1;padding:5pt 7pt">Incorrect, off-task, summary-only, too brief, or incoherent.</td>
+      </tr>
+      <tr style="background:#f8fafc"><td colspan="4" style="border:1pt solid #cbd5e1;padding:5pt 7pt"><strong>ECR Conventions (0–2 pts):</strong> <strong>2</strong> = grade-level command (minor errors OK) &middot; <strong>1</strong> = inconsistent command, readable &middot; <strong>0</strong> = poor command affecting clarity. <strong>Total = 0–5 pts.</strong></td></tr>`;
+      plain += `\nECR Rubric (0–5 pts): Ideas (0–3) + Conventions (0–2).\n`;
     }
     if (hasSCR) {
-      html += `<p style="font-size:10pt;margin:4px 0"><strong>SCR:</strong> <em>Reading Comprehension (0–2 pts):</em> 2 = accurate answer + relevant text evidence; 1 = partial/unsupported; 0 = incorrect/blank. <em>Revising/Editing (0–1 pt):</em> 1 = correct sentence combination/rewrite preserving meaning &amp; conventions; 0 = incorrect or changes meaning.</p>`;
-      plain += `SCR: Reading (0–2 pts) = accurate answer + text evidence. Revising/Editing (0–1 pt) = correct rewrite preserving meaning & conventions.\n`;
+      html += `<tr style="background:#eff6ff"><td colspan="4" style="border:1pt solid #cbd5e1;padding:5pt 7pt"><strong>SCR Guide:</strong> <em>Reading (0–2 pts):</em> 2 = accurate answer + relevant text evidence; 1 = partial/unsupported; 0 = incorrect/blank. &nbsp;|&nbsp; <em>Revising/Editing (0–1 pt):</em> 1 = correct sentence combination/rewrite preserving meaning &amp; conventions; 0 = incorrect.</td></tr>`;
+      plain += `SCR Guide: Reading (0–2 pts) | Revising/Editing (0–1 pt).\n`;
     }
-    html += `</div>`;
-    plain += `\n`;
+    html += `</table>`;
   }
-  if (includeKey && keyRows.length) {
-    html += `<div class="pb"><h2>Answer Key &amp; Rationales</h2>`;
-    plain += `\n=== ANSWER KEY & RATIONALES ===\n`;
-    keyRows.forEach(k => {
-      html += `<p><strong>${k.n}. ${esc(k.label)}</strong> — ${esc(k.ans)}`;
-      if (k.detail) html += `<br><span style="white-space:pre-line;font-size:10pt;color:#333">${esc(k.detail)}</span>`;
-      html += `</p>`;
-      plain += `${k.n}. ${k.label} — ${k.ans}\n${k.detail ? k.detail + '\n' : ''}\n`;
-    });
-    html += `</div>`;
-  }
+
+  if (includeKey && keyRows.length) html += `</div>`;
+  html += `<p style="font-size:8pt;color:#64748b;margin-top:10pt;text-align:center">Est. DOK badges are teacher-reviewable estimates, not official TEA ratings. Verify keys and passages before testing.</p></div>`;
   return { html, plain };
 }
 
@@ -1757,6 +1957,14 @@ function renderHeatmap() {
       ${isGap ? '<span class="hm-gap">Priority Gap</span>' : ''}
     </button>`;
   }).join('');
+  const yrCounts = {};
+  rows.forEach(t => (REL_BY_TK.get(t.k) || []).forEach(r => { yrCounts[r.year] = (yrCounts[r.year] || 0) + 1; }));
+  const yrs = Object.keys(yrCounts).sort();
+  const maxC = Math.max(1, ...Object.values(yrCounts));
+  const trendBox = document.getElementById('hmTrend');
+  if (trendBox) {
+    trendBox.innerHTML = yrs.length ? yrs.map(y => `<div class="trend-col"><div class="trend-cnt">${yrCounts[y]}</div><div class="trend-fill" style="height:${Math.round((yrCounts[y]/maxC)*46)}px"></div><div class="trend-lbl">${esc(y)}</div></div>`).join('') : '<span style="font-size:12px;color:var(--ink-2)">No released STAAR counts.</span>';
+  }
   document.getElementById('hmSummary').textContent = `${test}: ${rows.length} TEKS · ${lows} flagged LOW (<70%) · ${gaps} Priority Gaps (LOW with <3 practice Qs)`;
   const grid = document.getElementById('hmGrid');
   grid.innerHTML = html;
@@ -2214,6 +2422,157 @@ document.getElementById('qzDownloadSlipBtn').addEventListener('click', () => {
   lastQuizResults.forEach(r => rows.push([nm, ...r]));
   downloadFile(rows.map(r => r.map(csvCell).join(',')).join('\n'), 'student-quiz-score-slip.csv', 'text/csv;charset=utf-8');
   toast('Downloaded student-quiz-score-slip.csv');
+});
+
+document.getElementById('previewPacketBtn').addEventListener('click', () => {
+  const box = document.getElementById('packetPreview');
+  if (!state.packet.length) return toast('Add at least one question first.');
+  if (!box.hidden) { box.hidden = true; return; }
+  const opts = getExportOpts();
+  box.innerHTML = buildPacketContent(state.packet, opts).html;
+  box.hidden = false;
+});
+/* ===== Custom Campus Name & Teacher Notes ===== */
+const CAMPUS_KEY = 'staar_campus_name_v1';
+const NOTES_KEY = 'staar_teacher_notes_v1';
+function getCampusName() { try { return localStorage.getItem(CAMPUS_KEY) || ''; } catch { return ''; } }
+function getTeacherNote(k) { try { return (JSON.parse(localStorage.getItem(NOTES_KEY) || '{}'))[k] || ''; } catch { return ''; } }
+function saveTeacherNote(k, val) {
+  try {
+    const obj = JSON.parse(localStorage.getItem(NOTES_KEY) || '{}');
+    if (val.trim()) obj[k] = val; else delete obj[k];
+    localStorage.setItem(NOTES_KEY, JSON.stringify(obj));
+  } catch {}
+}
+document.getElementById('openCampusBtn').addEventListener('click', () => {
+  document.getElementById('campusNameInp').value = getCampusName();
+  document.getElementById('campusModal').hidden = false;
+});
+document.getElementById('closeCampusBtn').addEventListener('click', () => { document.getElementById('campusModal').hidden = true; });
+document.getElementById('campusModal').addEventListener('click', e => { if (e.target.id === 'campusModal') e.target.hidden = true; });
+document.getElementById('saveCampusBtn').addEventListener('click', () => {
+  try { localStorage.setItem(CAMPUS_KEY, document.getElementById('campusNameInp').value.trim()); } catch {}
+  document.getElementById('campusModal').hidden = true;
+  toast('Campus header saved!');
+});
+document.getElementById('exportNotesBtn').addEventListener('click', () => {
+  let raw = '{}';
+  try { raw = localStorage.getItem(NOTES_KEY) || '{}'; } catch {}
+  downloadFile(raw, 'staar-teacher-notes.json', 'application/json');
+  toast('Exported staar-teacher-notes.json');
+});
+document.getElementById('importNotesInp').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const obj = JSON.parse(String(r.result || '{}'));
+      const cur = JSON.parse(localStorage.getItem(NOTES_KEY) || '{}');
+      localStorage.setItem(NOTES_KEY, JSON.stringify({ ...cur, ...obj }));
+      renderPanel();
+      toast('Imported teacher notes!');
+    } catch { toast('Invalid JSON notes file.'); }
+  };
+  r.readAsText(f);
+});
+
+/* ===== Warm / Dyslexia Reading Mode ===== */
+document.getElementById('warmModeBtn').addEventListener('click', () => {
+  const on = document.body.classList.toggle('warm-mode');
+  document.getElementById('warmModeBtn').textContent = on ? 'Standard View' : 'Warm Reading';
+});
+
+/* ===== Quick English / Spanish UI Toggle ===== */
+let uiEs = false;
+document.getElementById('uiLangBtn').addEventListener('click', () => {
+  uiEs = !uiEs;
+  document.getElementById('uiLangBtn').textContent = uiEs ? 'English' : 'Español';
+  document.getElementById('openPacketBtn').innerHTML = (uiEs ? 'Exportar Paquete ' : 'Export Packet ') + `<span class="badge" id="packetCount">${state.packet.length}</span>`;
+  document.getElementById('autoSpiralBtn').innerHTML = uiEs ? '&#9889; Crear Espiral (5)' : '&#9889; Build 5-Q Spiral';
+  document.getElementById('openQuizBtn').textContent = uiEs ? 'Modo Examen' : 'Take as Quiz';
+  document.getElementById('openHeatmapBtn').textContent = uiEs ? 'Mapa de Calor' : 'Heatmap';
+  document.getElementById('openBellBtn').textContent = uiEs ? 'Temporizador' : 'Bell-Ringer Timer';
+  toast(uiEs ? 'Vista en español activada' : 'Switched back to English');
+});
+
+/* ===== Quiz Read-Aloud & Font-Size Accessibility ===== */
+let qzFont = 14;
+document.getElementById('qzFontUpBtn').addEventListener('click', () => { qzFont = Math.min(24, qzFont + 2); document.getElementById('qzList').style.fontSize = qzFont + 'px'; });
+document.getElementById('qzFontDownBtn').addEventListener('click', () => { qzFont = Math.max(12, qzFont - 2); document.getElementById('qzList').style.fontSize = qzFont + 'px'; });
+document.getElementById('qzReadBtn').addEventListener('click', () => {
+  if (!('speechSynthesis' in window)) return toast('Read-aloud is not supported in this browser.');
+  window.speechSynthesis.cancel();
+  const txt = document.getElementById('qzList').innerText;
+  const u = new SpeechSynthesisUtterance(txt.slice(0, 4000));
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+  toast('Reading questions aloud...');
+});
+document.getElementById('qzStopReadBtn').addEventListener('click', () => {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+});
+
+/* ===== Projected Bell-Ringer / Warm-Up Timer ===== */
+let brIdx = 0, brReveal = false, brSec = 180, brInterval = null;
+function fmtTimer(s) {
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+function renderBellSlide() {
+  const ids = state.packet;
+  const stage = document.getElementById('brStage');
+  if (!ids.length) {
+    stage.innerHTML = '<p style="text-align:center;color:#475569">Add questions to your packet first to project them here.</p>';
+    document.getElementById('brSlideInfo').textContent = '0 / 0';
+    return;
+  }
+  brIdx = Math.max(0, Math.min(ids.length - 1, brIdx));
+  document.getElementById('brSlideInfo').textContent = `${brIdx + 1} / ${ids.length}`;
+  const id = ids[brIdx];
+  let html = '', ans = '';
+  if (PQ_BY_ID.has(id)) {
+    const q = PQ_BY_ID.get(id);
+    html = `<div style="font-size:13px;font-weight:700;color:#1f4fb5;margin-bottom:6px">${esc(q.test)} · ${esc(q.code)} · Est. DOK ${q.dok || 2}</div><div><strong>${esc(q.text)}</strong></div>` + (q.choices ? `<div style="margin-top:12px;white-space:pre-line;font-size:18px">${esc(q.choices)}</div>` : '');
+    ans = `${q.answer || ''}${q.why ? ' — ' + q.why : ''}`;
+  } else if (REL_BY_ID.has(id)) {
+    const r = REL_BY_ID.get(id);
+    html = `<div style="font-size:13px;font-weight:700;color:#1f4fb5;margin-bottom:6px">STAAR ${esc(r.year)} #${esc(r.item)} · ${esc(r.code)} · Est. DOK ${r.dok || 2}</div><div><strong>${esc(r.asks)}</strong></div>`;
+    ans = r.ans ? `Correct Answer: ${r.ans}` : 'Check official TEA Answer Key';
+  } else if (SPANISH_BY_ID.has(id)) {
+    const r = SPANISH_BY_ID.get(id);
+    html = `<div style="font-size:13px;font-weight:700;color:#92400e;margin-bottom:6px">${esc(r.test)} ${esc(r.year)} #${esc(r.item)} · ${esc(r.code)}</div><div><strong>${esc(r.asks)}</strong></div>`;
+    ans = 'See official TEA Spanish Answer Key';
+  }
+  stage.innerHTML = html + (brReveal ? `<div class="br-ans">Answer: ${esc(ans)}</div>` : '');
+}
+document.getElementById('openBellBtn').addEventListener('click', () => {
+  if (!state.packet.length) return toast('Add at least one question to your packet first.');
+  brIdx = 0; brReveal = false;
+  document.getElementById('brTimer').textContent = fmtTimer(brSec);
+  renderBellSlide();
+  document.getElementById('bellModal').hidden = false;
+});
+document.getElementById('closeBellBtn').addEventListener('click', () => {
+  if (brInterval) { clearInterval(brInterval); brInterval = null; document.getElementById('brStartBtn').textContent = 'Start'; }
+  document.getElementById('bellModal').hidden = true;
+});
+document.getElementById('bellModal').addEventListener('click', e => { if (e.target.id === 'bellModal') document.getElementById('closeBellBtn').click(); });
+document.getElementById('brPrevBtn').addEventListener('click', () => { brIdx--; brReveal = false; renderBellSlide(); });
+document.getElementById('brNextBtn').addEventListener('click', () => { brIdx++; brReveal = false; renderBellSlide(); });
+document.getElementById('brRevealBtn').addEventListener('click', () => { brReveal = !brReveal; renderBellSlide(); });
+document.querySelectorAll('[data-brsec]').forEach(b => b.addEventListener('click', () => {
+  if (brInterval) { clearInterval(brInterval); brInterval = null; document.getElementById('brStartBtn').textContent = 'Start'; }
+  brSec = Number(b.dataset.brsec);
+  document.getElementById('brTimer').textContent = fmtTimer(brSec);
+}));
+document.getElementById('brStartBtn').addEventListener('click', () => {
+  const btn = document.getElementById('brStartBtn');
+  if (brInterval) { clearInterval(brInterval); brInterval = null; btn.textContent = 'Start'; return; }
+  btn.textContent = 'Pause';
+  brInterval = setInterval(() => {
+    brSec = Math.max(0, brSec - 1);
+    document.getElementById('brTimer').textContent = fmtTimer(brSec);
+    if (brSec === 0) { clearInterval(brInterval); brInterval = null; btn.textContent = 'Start'; toast("Time's up!"); }
+  }, 1000);
 });
 
 // Init
