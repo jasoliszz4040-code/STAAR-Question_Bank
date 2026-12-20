@@ -34,5 +34,8 @@ What teachers should know (December 2026 update)
 - The toolbar shows Grade, Subject, TEKS, Export Packet, Build 5-Q Spiral, Take as Quiz, and Search.
   Filters and the other tools are under "Filters & more tools".
 - Every TEKS flagged LOW on the campus Spiral Report now has at least two practice questions.
+- Every Readiness TEKS now has practice too. Grades 3 and 4 have a second story and article, and grades 3, 4 and 5 each have an argumentative text.
+- Writing TEKS have short and extended constructed response prompts with a scoring guide under "Answer and rationale".
+- This is a staff tool. The page asks search engines not to list it.
 - In a packet, items tagged "Teacher reference" are descriptions of released STAAR items, not questions
   students can answer on paper. "Keep only the student-ready questions" removes them in one click.
