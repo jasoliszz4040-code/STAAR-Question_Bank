@@ -29,8 +29,7 @@ Option 3: Direct File Share (Offline / Email / LMS)
 
 
 What teachers should know (December 2026 update)
-- Campus scores and LOW flags are hidden until the campus code is typed into the yellow bar once on each device.
-  Everything else works without the code. "Hide campus scores" is under "Filters & more tools".
+- Campus scores and LOW flags show for everyone who opens the link. No code is needed.
 - The toolbar shows Grade, Subject, TEKS, Export Packet, Build 5-Q Spiral, Take as Quiz, and Search.
   Filters and the other tools are under "Filters & more tools".
 - Every TEKS flagged LOW on the campus Spiral Report now has at least two practice questions.
