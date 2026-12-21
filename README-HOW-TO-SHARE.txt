@@ -52,6 +52,7 @@ What teachers should know (December 2026 update)
 - Dec 20: 35 more questions (8 math, 27 Grade 3 Reading). Every LOW TEKS in Grade 3 Math, Grade 4 Math, and Grade 3 Reading now has at least five practice questions.
 - Dec 20: 26 more Grade 4 Reading questions. Every LOW TEKS in the bank now has at least five practice questions. The bank has 847 practice questions on 275 of the 277 TEKS. All are labeled Not yet reviewed until a specialist signs off.
 - Dec 20: 2022 released items added for Grade 3 Reading, Grade 4 Math, Grade 5 Reading, and Grade 5 Science, from TEA's 2022 answer keys. The bank now describes and links 1,206 released STAAR items, 2022 to 2026. 2022 links for all seven tests point to TEA's current addresses.
+- Dec 20: 232 items from TEA's seven full-length practice tests (grades 3 to 5) added. They are described and linked like released items and are labeled Practice test. The printable practice tests and answer keys are on TEA's site.
 - This is a staff tool. The page asks search engines not to list it.
 - In a packet, items tagged "Teacher reference" are descriptions of released STAAR items, not questions
   students can answer on paper. "Keep only the student-ready questions" removes them in one click.
